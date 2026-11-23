@@ -1,262 +1,200 @@
-# Experiment 2: DDL Commands
+# Experiment 3: DML Commands
 
 ## AIM
-To study and implement DDL commands and different types of constraints.
+To study and implement DML (Data Manipulation Language) commands.
 
 ## THEORY
 
-### 1. CREATE
-Used to create a new relation (table).
-
+### 1. INSERT INTO
+Used to add records into a relation.
+These are three type of INSERT INTO queries which are as
+A)Inserting a single record
+**Syntax (Single Row):**
+```sql
+INSERT INTO table_name (field_1, field_2, ...) VALUES (value_1, value_2, ...);
+```
+**Syntax (Multiple Rows):**
+```sql
+INSERT INTO table_name (field_1, field_2, ...) VALUES
+(value_1, value_2, ...),
+(value_3, value_4, ...);
+```
+**Syntax (Insert from another table):**
+```sql
+INSERT INTO table_name SELECT * FROM other_table WHERE condition;
+```
+### 2. UPDATE
+Used to modify records in a relation.
+Syntax:
+```sql
+UPDATE table_name SET column1 = value1, column2 = value2 WHERE condition;
+```
+### 3. DELETE
+Used to delete records from a relation.
+**Syntax (All rows):**
+```sql
+DELETE FROM table_name;
+```
+**Syntax (Specific condition):**
+```sql
+DELETE FROM table_name WHERE condition;
+```
+### 4. SELECT
+Used to retrieve records from a table.
 **Syntax:**
 ```sql
-CREATE TABLE (
-  field_1 data_type(size),
-  field_2 data_type(size),
-  ...
-);
+SELECT column1, column2 FROM table_name WHERE condition;
 ```
-### 2. ALTER
-Used to add, modify, drop, or rename fields in an existing relation.
-(a) ADD
-```sql
-ALTER TABLE std ADD (Address CHAR(10));
-```
-(b) MODIFY
-```sql
-ALTER TABLE relation_name MODIFY (field_1 new_data_type(size));
-```
-(c) DROP
-```sql
-ALTER TABLE relation_name DROP COLUMN field_name;
-```
-(d) RENAME
-```sql
-ALTER TABLE relation_name RENAME COLUMN old_field_name TO new_field_name;
-```
-### 3. DROP TABLE
-Used to permanently delete the structure and data of a table.
-```sql
-DROP TABLE relation_name;
-```
-### 4. RENAME
-Used to rename an existing database object.
-```sql
-RENAME TABLE old_relation_name TO new_relation_name;
-```
-### CONSTRAINTS
-Constraints are used to specify rules for the data in a table. If there is any violation between the constraint and the data action, the action is aborted by the constraint. It can be specified when the table is created (using CREATE TABLE) or after it is created (using ALTER TABLE).
-### 1. NOT NULL
-When a column is defined as NOT NULL, it becomes mandatory to enter a value in that column.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) NOT NULL
-);
-```
-### 2. UNIQUE
-Ensures that values in a column are unique.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) UNIQUE
-);
-```
-### 3. CHECK
-Specifies a condition that each row must satisfy.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) CHECK (logical_expression)
-);
-```
-### 4. PRIMARY KEY
-Used to uniquely identify each record in a table.
-Properties:
-Must contain unique values.
-Cannot be null.
-Should contain minimal fields.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) PRIMARY KEY
-);
-```
-### 5. FOREIGN KEY
-Used to reference the primary key of another table.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size),
-  FOREIGN KEY (column_name) REFERENCES other_table(column)
-);
-```
-### 6. DEFAULT
-Create a table named Products with the following columns:
-
-ProductID as INTEGER ProductName as TEXT Price as REAL Stock as INTEGER
-
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  col_name1 data_type,
-  col_name2 data_type,
-  col_name3 data_type DEFAULT 'default_value'
-);
-```
-
 **Question 1**
+Write a SQL query to remove rows from the table 'customer' with the following condition -
+
+'cust_country' must be 'India',
+
+'cus_city' must not be 'Chennai',
+program
 ```
-CREATE TABLE Products(
-ProductID INTEGER,
-ProductName TEXT,
-Price REAL,
-Stock INTEGER
-);
-
-
+DELETE FROM Customer
+WHERE cust_country ='India'
+AND cust_city != 'Chennai';
 ```
-
 **Output:**
 
-<img width="1266" height="352" alt="image" src="https://github.com/user-attachments/assets/c3c8cb04-750a-4828-a1a9-b6ef8fad99a5" />
+<img width="1256" height="927" alt="image" src="https://github.com/user-attachments/assets/80ea3c69-015e-4245-bd7f-41da465a6cde" />
 
 
 **Question 2**
-Insert all customers from Old_customers into Customers
-
-Table attributes are CustomerID, Name, Address, Email
+Write a SQL query to Delete customers from 'customer' table where 'CUST_CITY' is not 'New York' and 'OUTSTANDING_AMT' is greater than 5000.
+program
 ```
-INSERT INTO Customers(CustomerID, Name, Address, Email)
-SELECT CustomerID, Name, Address, Email
-FROM Old_customers
+DELETE FROM customer
+WHERE CUST_CITY != 'New York'
+AND OUTSTANDING_AMT > 5000;
 ```
 
 **Output:**
 
-<img width="1262" height="287" alt="image" src="https://github.com/user-attachments/assets/b02e6616-b5fa-4c38-85df-13b3cac3be28" />
+<img width="1261" height="617" alt="image" src="https://github.com/user-attachments/assets/bad85dba-e4ee-4294-8af6-95f0f8a7ecf1" />
 
 **Question 3**
-Write a SQL query to Add a new ParentsNumber column as number and Adhar_Number as Number in the Student_details table.
+Write a SQL query to calculate the discounted price for products where the discount percentage is greater than 0, and order the results by discounted_price in ascending order. Return product_id, original_price, discount_percentage, and discounted_price.
+program
 ```
-ALTER TABLE Student_details ADD ParentsNumber number;
-ALTER TABLE Student_details ADD Adhar_Number number;
-
-
+SELECT product_id,
+original_price,discount_percentage,
+original_price-(original_price*discount_percentage)AS discounted_price
+FROM Products
+WHERE discount_percentage > 0
+ORDER BY discounted_price ASC;
 ```
 
 **Output:**
 
-<img width="1257" height="290" alt="image" src="https://github.com/user-attachments/assets/d515cf06-8534-4197-8f8d-5a6b616fb1a1" />
+<img width="1262" height="282" alt="image" src="https://github.com/user-attachments/assets/fe2a4d11-620c-4f76-b43b-cd20bc1e1281" />
 
 
 **Question 4**
-Write a SQL query to Add a new column Country as text in the Student_details table.
+Write a SQL query to Get the employees whose name starts and ends with the same two characters:
+program
 ```
-ALTER TABLE Student_details ADD ParentsNumber number;
-ALTER TABLE Student_details ADD Adhar_Number number;
+SELECT ename
+FROM emp
+WHERE LOWER(SUBSTR(ename,1,2))=LOWER(SUBSTR(ename,-2));
 ```
 
 **Output:**
 
-<img width="1257" height="395" alt="image" src="https://github.com/user-attachments/assets/60cb5be4-8754-4dfe-811b-d23f58679c93" />
+<img width="567" height="362" alt="image" src="https://github.com/user-attachments/assets/8e5f216b-fc60-4fa1-aaf3-da1309b29b27" />
 
 
 **Question 5**
----
-Create a table named Attendance with the following constraints: AttendanceID as INTEGER should be the primary key. EmployeeID as INTEGER should be a foreign key referencing Employees(EmployeeID). AttendanceDate as DATE. Status as TEXT should be one of 'Present', 'Absent', 'Leave'.
+Write a SQL query to assess the performance of value2 as 'Poor', 'Average', or 'Excellent' based on whether it is less than 30, between 30 and 70, or greater than 70 in the Calculations table
+program
 ```
-CREATE TABLE Attendance(
-AttendanceID INTEGER PRIMARY KEY,
-EmployeeID INTEGER,
-AttendanceDate DATE,
-Status TEXT CHECK (Status IN('Present','Absent','Leave')),
-FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
-);
+SELECT id,
+value2,
+CASE 
+WHEN value2<30 THEN 'Poor'
+WHEN value2>=30 AND value2<70 THEN 'Average'
+ELSE 'Excellent'
+END AS performance
+FROM Calculations;
 ```
+
 **Output:**
 
-<img width="1262" height="287" alt="image" src="https://github.com/user-attachments/assets/ff023132-280d-4f96-aceb-082ac0c0682d" />
-
+<img width="1012" height="512" alt="image" src="https://github.com/user-attachments/assets/ef6e02bb-8f24-4ec5-b0cc-9d48381654c9" />
 
 **Question 6**
----
-Insert a product with ProductID 104, Name Tablet, and Category Electronics into the Products table, where Price and Stock should use default values.
+Write a SQL query to display hire dates in the format "DD-MM-YYYY" from the emp table
+program
 ```
-INSERT INTO Products (ProductID,Name,Category)
-VALUES(104,'Tablet','Electronics');
+SELECT ename,
+strftime('%d-%m-%Y',hiredate)AS HireDateFormatted
+FROM emp;
 ```
 **Output:**
 
-<img width="1262" height="262" alt="image" src="https://github.com/user-attachments/assets/7d502d44-9d7c-4839-8081-e698eebe2296" />
+<img width="897" height="437" alt="image" src="https://github.com/user-attachments/assets/6675c8da-5ea4-447d-a0e1-5bd4abe92b90" />
 
 
 **Question 7**
----
-Create a table named Tasks with the following columns:
-
-TaskID as INTEGER TaskName as TEXT DueDate as DATE
+Write a SQL statement to Display names and city of salesman, who belongs to the city of London or Rome.
+program
 ```
-CREATE TABLE Tasks(
-TaskID INTEGER,
-TaskName TEXT,
-DueDate DATE
-);
+SELECT name,city
+FROM salesman
+WHERE city = 'London' 
+OR city='Rome';
 ```
 
 **Output:**
 
-<img width="1262" height="382" alt="image" src="https://github.com/user-attachments/assets/ce9f0934-79d0-4d13-82d1-011ce59cc33c" />
+<img width="737" height="432" alt="image" src="https://github.com/user-attachments/assets/66943e6e-1912-4ab1-b0f5-a095166a362b" />
 
 
 **Question 8**
----
-Insert a new product with ProductID 101, Name Laptop, Category Electronics, Price 1500, and Stock 50 into the Products table.
+---Write a SQL query to Delete customers from 'customer' table where 'CUST_NAME' has exactly 6 characters.
+program
 ```
-INSERT INTO Products (ProductID,Name,Category,Price,Stock)
-VALUES(101,'Laptop','Electronics',1500,50);
+DELETE FROM customer
+WHERE LENGTH(CUST_NAME)=6;
 ```
+
 
 **Output:**
 
-<img width="1257" height="231" alt="image" src="https://github.com/user-attachments/assets/5d07660d-7b89-4ea0-a5b3-5e0a2de5f624" />
+<img width="1267" height="775" alt="image" src="https://github.com/user-attachments/assets/4fb2b534-7bbc-491e-a0d0-2e90cb64b6f2" />
 
 
 **Question 9**
-Create a table named Shipments with the following constraints: ShipmentID as INTEGER should be the primary key. ShipmentDate as DATE. SupplierID as INTEGER should be a foreign key referencing Suppliers(SupplierID). OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
+Write a SQL query to Delete all Doctors whose Specialization is either 'Pediatrics' or 'Cardiology' and Last Name is Brown.
+program
 ```
-CREATE TABLE Shipments(
-ShipmentID INTEGER PRIMARY KEY,
-ShipmentDate DATE,
-SupplierID INTEGER,
-OrderId INTEGER,
-FOREIGN KEY (SupplierID) REFERENCES Suppliers(SupplierId),
-FOREIGN KEY (OrderId)REFERENCES Orders(OrderID)
-
-);
+DELETE FROM doctors
+WHERE last_name='Brown'
+AND specialization IN ('Pediatrics','Cardiology');
 ```
 
 **Output:**
 
-<img width="1257" height="231" alt="image" src="https://github.com/user-attachments/assets/e3d7a8fb-b1b2-459c-a1c0-cc7dd8f43871" />
+<img width="1256" height="955" alt="image" src="https://github.com/user-attachments/assets/a198e03d-04ca-4c49-8e65-1112a69782e7" />
+
 
 **Question 10**
-Create a table named Bonuses with the following constraints: BonusID as INTEGER should be the primary key. EmployeeID as INTEGER should be a foreign key referencing Employees(EmployeeID). BonusAmount as REAL should be greater than 0. BonusDate as DATE. Reason as TEXT should not be NULL.
+Write a SQL query to calculate the discounted price for each product. Return product_id, original_price, discount_percentage, and discounted_price.
+program
 ```
-CREATE TABLE Bonuses(
-BonusID INTEGER PRIMARY KEY,
-EmployeeID INTEGER,
-BonusAmount REAL CHECK (BonusAmount>0),
-BonusDate DATE,
-Reason TEXT NOT NULL,
-FOREIGN KEY (EmployeeID)REFERENCES
-Employees(EmployeeID)
-);
+SELECT 
+product_id,original_price,
+discount_percentage,
+original_price-(original_price*discount_percentage) AS discounted_price
+FROM Products;
 ```
 
 **Output:**
-<img width="1277" height="270" alt="image" src="https://github.com/user-attachments/assets/1b0211a7-2af7-4b4b-b9b0-15445c5354ad" />
+
+<img width="1251" height="457" alt="image" src="https://github.com/user-attachments/assets/c1827811-6457-44af-90db-0070f99d9112" />
 
 
 ## RESULT
-Thus, the SQL queries to implement different types of constraints and DDL commands have been executed successfully.
+Thus, the SQL queries to implement DML commands have been executed successfully.
