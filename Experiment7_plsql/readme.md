@@ -34,25 +34,25 @@ END;
 - Use an `IF` statement to compare the values.
 - Display the greater number using `DBMS_OUTPUT.PUT_LINE`.
 
-
-## PROGRAM
-```
-DECLARE
-    a NUMBER := 50;
-    b NUMBER := 80;
-BEGIN
-    IF a > b THEN
-        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || a);
-    ELSE
-        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || b);
-    END IF;
-END;
-```
 **Expected Output:**  
 Greater number is: 80
+## QUERY:
+```
+DECLARE
+    num1 NUMBER := 50;
+    num2 NUMBER := 80;
+BEGIN
+    IF num1 > num2 THEN
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || num1);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || num2);
+    END IF;
+END;
+/
+```
 
-## OUTPUT
-<img width="782" height="247" alt="image" src="https://github.com/user-attachments/assets/8dc71741-b89a-4fba-b32a-8408db00efbf" />
+## OUTPUT:
+<img width="587" height="228" alt="image" src="https://github.com/user-attachments/assets/e8d67258-f4e6-4d2d-a86b-4d688e01cc91" />
 
 
 ---
@@ -65,27 +65,27 @@ Greater number is: 80
 - Use a `WHILE` loop to iterate from 1 to `n`, adding each number to the sum.
 - Display the result using `DBMS_OUTPUT.PUT_LINE`.
 
-## PROGRAM
+**Expected Output:**  
+Sum of first 10 natural numbers is: 55
+## QUERY:
 ```
 DECLARE
     n NUMBER := 10;
+    sum NUMBER := 0;
     i NUMBER := 1;
-    s NUMBER := 0;
 BEGIN
     WHILE i <= n LOOP
-        s := s + i;
+        sum := sum + i;
         i := i + 1;
     END LOOP;
 
-    DBMS_OUTPUT.PUT_LINE('Sum of first 10 natural numbers is: ' || s);
+    DBMS_OUTPUT.PUT_LINE('Sum of first ' || n || ' natural numbers is: ' || sum);
 END;
+/
 ```
+## OUTPUT:
+<img width="954" height="386" alt="WhatsApp Image 2026-08-24 at 8 40 54 AM" src="https://github.com/user-attachments/assets/ce3b9ddd-e47b-48c3-8c49-d18a97d8de7b" />
 
-**Expected Output:**  
-Sum of first 10 natural numbers is: 55
-
-## OUTPUT
-<img width="760" height="210" alt="image" src="https://github.com/user-attachments/assets/8db7fa19-3d08-4314-9a0a-603a5bd6ac97" />
 
 
 ---
@@ -98,7 +98,11 @@ Sum of first 10 natural numbers is: 55
 - Use a loop to generate the next terms using the formula `c = a + b`.
 - Print each term in the series.
 
-## PROGRAM
+**Expected Output:**  
+n = 7  
+Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
+
+## QUERY:
 ```
 DECLARE
     n NUMBER := 7;
@@ -118,14 +122,13 @@ BEGIN
 
     DBMS_OUTPUT.NEW_LINE;
 END;
+/
 ```
+## OUTPUT:
+<img width="570" height="220" alt="image" src="https://github.com/user-attachments/assets/4c9291f4-2622-4c11-9046-4ce19be6046d" />
 
-**Expected Output:**  
-n = 7  
-Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
 
-## OUTPUT
-<img width="730" height="247" alt="image" src="https://github.com/user-attachments/assets/906677c3-5cbc-4ad7-a2e0-c1751b7d2be2" />
+
 
 
 ---
@@ -137,29 +140,29 @@ Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
 - Use a loop to extract each digit using modulo and reverse the number.
 - Display the reversed number.
 
-## PROGRAM
-```
-DECLARE
-    n NUMBER := 1535;
-    r NUMBER := 0;
-    digit NUMBER;
-BEGIN
-    WHILE n > 0 LOOP
-        digit := MOD(n, 10);
-        r := r * 10 + digit;
-        n := TRUNC(n / 10);
-    END LOOP;
-
-    DBMS_OUTPUT.PUT_LINE('Reversed number is: ' || r);
-END;
-```
-
 **Expected Output:**  
 n = 1535  
 Reversed number is 5351
 
-## OUTPUT
-<img width="730" height="252" alt="image" src="https://github.com/user-attachments/assets/c0cc31b9-6231-415f-b96a-64162364b6e1" />
+## QUERY:
+```
+DECLARE
+    n NUMBER := 1535;
+    rev NUMBER := 0;
+    digit NUMBER;
+BEGIN
+    WHILE n > 0 LOOP
+        digit := MOD(n, 10);
+        rev := rev * 10 + digit;
+        n := TRUNC(n / 10);
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('Reversed number is: ' || rev);
+END;
+/
+```
+## OUTPUT:
+<img width="951" height="384" alt="WhatsApp Image 2026-08-24 at 8 48 45 AM" src="https://github.com/user-attachments/assets/88229a5e-c703-4d33-969d-d4cba84af1dc" />
 
 
 ---
@@ -171,31 +174,32 @@ Reversed number is 5351
 - Use nested `IF-ELSIF-ELSE` conditions to find the largest among the three.
 - Display the largest number.
 
-## PROGRAM
+**Expected Output:**  
+a = 10, b = 9, c = 15  
+Largest of three number is 15
+
+## QUERY:
 ```
 DECLARE
     a NUMBER := 10;
     b NUMBER := 9;
     c NUMBER := 15;
+    largest NUMBER;
 BEGIN
-    IF a > b AND a > c THEN
-        DBMS_OUTPUT.PUT_LINE('Largest of three numbers is ' || a);
-
-    ELSIF b > a AND b > c THEN
-        DBMS_OUTPUT.PUT_LINE('Largest of three numbers is ' || b);
-
+    IF a >= b AND a >= c THEN
+        largest := a;
+    ELSIF b >= a AND b >= c THEN
+        largest := b;
     ELSE
-        DBMS_OUTPUT.PUT_LINE('Largest of three numbers is ' || c);
+        largest := c;
     END IF;
+
+    DBMS_OUTPUT.PUT_LINE('Largest of three numbers is: ' || largest);
 END;
+/
 ```
-
-**Expected Output:**  
-a = 10, b = 9, c = 15  
-Largest of three number is 15
-
-## OUTPUT
-<img width="775" height="247" alt="image" src="https://github.com/user-attachments/assets/5ace4909-49c8-4f4c-a812-b90b204be0e1" />
+## OUTPUT:
+<img width="555" height="187" alt="image" src="https://github.com/user-attachments/assets/5777c10e-f891-4153-8ba8-b1e1d9a6537e" />
 
 
 ## RESULT
